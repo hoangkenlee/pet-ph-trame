@@ -20,3 +20,10 @@ File `index.html` cũng có thể mở trực tiếp trên máy để dùng offl
 - Android: mở bằng Chrome → menu **⋮ → Cài đặt ứng dụng / Thêm vào màn hình chính**.
 - Mở lần đầu cần mạng để app tự lưu vào máy; từ lần sau mở và xử lý ảnh được cả khi mất mạng, không phụ thuộc Muse hay GitHub.
 - Khi cập nhật `index.html`, tăng số `VERSION` trong `sw.js` (ví dụ `pet-ph-trame-v2`) để điện thoại lấy bản mới ở lần mở có mạng tiếp theo.
+
+
+## Khổ in
+
+- Chọn **Khóa ngang** hoặc **Khóa cao**, nhập kích thước cm cho cạnh bị khóa.
+- Cạnh còn lại tự tính theo tỉ lệ hình sau autocrop sát biên.
+- PNG xuất ra đúng khổ in ở 300 DPI, nền trong suốt.

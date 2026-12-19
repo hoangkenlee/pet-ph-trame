@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="PET PH — xóa nền và tạo trame halftone DTF ngay trên điện thoại, chỉnh realtime, xuất PNG trong suốt 300 DPI." />
+<meta name="description" content="PET PH — xóa nền và tạo trame halftone DTF ngay trên điện thoại, chỉnh realtime, khóa ngang/cao theo cm, autocrop sát biên, xuất PNG trong suốt đúng khổ in 300 DPI." />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -111,7 +111,7 @@
   #controls{
     flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);
     padding:8px 12px calc(7px + var(--safe-b));
-    display:flex;flex-direction:column;gap:6px;min-height:0;
+    display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;
   }
   .shirt-row{
     display:flex;background:#0a0f16;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;flex:0 0 auto;
@@ -199,6 +199,56 @@
   .shape-btn.on{border-color:var(--cyan);color:var(--cyan)}
   .shape-btn.on svg{color:var(--cyan)}
 
+  /* ---------- Khổ in: khóa ngang / khóa cao, cm @ 300 DPI ---------- */
+  .print-box{
+    flex:0 0 auto;background:#0a0f16;border:1px solid var(--line);border-radius:13px;
+    padding:8px 10px;display:flex;flex-direction:column;gap:7px;
+  }
+  .print-head{display:flex;align-items:baseline;gap:8px;min-height:20px}
+  .print-title{font-size:13.5px;font-weight:800;white-space:nowrap}
+  .print-title small{font-size:10.5px;font-weight:600;color:var(--faint)}
+  #printDims{
+    margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);
+    white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;
+  }
+  #printDims b{color:var(--cyan);font-weight:800}
+  .print-row{display:flex;gap:7px;align-items:stretch}
+  .lock-seg{
+    flex:1 1 auto;display:flex;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;padding:3px;gap:3px;min-width:0;
+  }
+  .lock-seg button{
+    flex:1;border:0;background:transparent;color:var(--muted);border-radius:8px;
+    min-height:38px;font-size:13px;font-weight:800;padding:4px 4px;white-space:nowrap;
+  }
+  .lock-seg button.on{background:var(--cyan);color:var(--on-cyan)}
+  .cm-stepper{display:flex;align-items:stretch;flex:0 0 auto}
+  .cm-stepper>button{
+    width:34px;border:1px solid var(--line);background:var(--card);color:var(--text);
+    font-size:18px;font-weight:800;line-height:1;padding:0;
+  }
+  .cm-stepper>button:first-child{border-radius:11px 0 0 11px;border-right:0}
+  .cm-stepper>button:last-child{border-radius:0 11px 11px 0;border-left:0}
+  .cm-field{
+    display:flex;align-items:center;gap:3px;background:var(--card);
+    border:1px solid var(--line);padding:0 8px 0 4px;
+  }
+  .cm-field:focus-within{border-color:var(--cyan)}
+  #printCm{
+    width:54px;background:transparent;border:0;outline:none;color:var(--text);
+    font-family:inherit;font-size:16px;font-weight:800;text-align:right;
+    font-variant-numeric:tabular-nums;padding:0;
+  }
+  .cm-field span{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .preset-row{display:flex;gap:6px;align-items:center}
+  .preset-row .preset-label{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--faint)}
+  .preset-row button{
+    flex:1;min-height:30px;background:var(--card);border:1px solid var(--line);
+    border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted);padding:3px 2px;
+    font-variant-numeric:tabular-nums;
+  }
+  .preset-row button.on{border-color:var(--cyan);color:var(--cyan)}
+
   .foot-row{display:flex;align-items:center;gap:10px;flex:0 0 auto;min-height:36px}
   #btnReset{
     display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 13px;
@@ -227,6 +277,9 @@
     .ctl{min-height:30px}
     input[type=range]{height:30px}
     .shape-btn{min-height:34px}
+    .print-box{padding:6px 9px;gap:5px}
+    .lock-seg button{min-height:34px}
+    .preset-row button{min-height:26px}
     .brand small{display:none}
     #controls{gap:5px;padding-top:6px}
   }
@@ -244,6 +297,14 @@
     input[type=range]{height:44px}
     .color-btn{min-height:48px}
     .shape-btn{min-height:46px}
+    .lock-seg button{min-height:42px}
+    .preset-row button{min-height:34px}
+    .print-title small{display:none}
+    .print-row{flex-direction:column}
+    .cm-stepper{width:100%}
+    .cm-stepper>button{width:46px}
+    .cm-field{flex:1}
+    #printCm{flex:1;width:auto}
     header{padding-left:16px;padding-right:16px}
   }
   @media (max-width:400px){
@@ -256,6 +317,11 @@
     #hexChip{padding:5px 7px;font-size:11.5px;gap:5px}
     .ctl label{flex-basis:78px;font-size:12.5px}
     .ctl .val{flex-basis:48px}
+    .print-title small{display:none}
+    #printDims{font-size:11.5px}
+    .lock-seg button{font-size:12.5px;padding:4px 2px}
+    #printCm{width:48px}
+    .cm-stepper>button{width:30px}
   }
   @media (prefers-reduced-motion:reduce){
     #toast{transition:none}
@@ -368,6 +434,36 @@
       </button>
     </div>
 
+    <div class="print-box" aria-label="Khổ in">
+      <div class="print-head">
+        <span class="print-title">Khổ in <small>300 DPI · autocrop sát biên</small></span>
+        <span id="printDims">Đang tính biên…</span>
+      </div>
+      <div class="print-row">
+        <div class="lock-seg" role="group" aria-label="Khóa kích thước in">
+          <button type="button" id="lockW" class="on" aria-pressed="true" title="Nhập chiều ngang, chiều cao tự tính theo tỉ lệ hình">Khóa ngang</button>
+          <button type="button" id="lockH" aria-pressed="false" title="Nhập chiều cao, chiều ngang tự tính theo tỉ lệ hình">Khóa cao</button>
+        </div>
+        <div class="cm-stepper">
+          <button type="button" id="cmMinus" aria-label="Giảm 0,5 cm">−</button>
+          <label class="cm-field">
+            <input id="printCm" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*"
+                   value="28,0" aria-label="Kích thước cạnh bị khóa, đơn vị centimet" />
+            <span>cm</span>
+          </label>
+          <button type="button" id="cmPlus" aria-label="Tăng 0,5 cm">+</button>
+        </div>
+      </div>
+      <div class="preset-row" role="group" aria-label="Kích thước chuẩn cho cạnh bị khóa, centimet">
+        <span class="preset-label">Chuẩn</span>
+        <button type="button" data-cm="20">20</button>
+        <button type="button" data-cm="25">25</button>
+        <button type="button" data-cm="28" class="on">28</button>
+        <button type="button" data-cm="30">30</button>
+        <button type="button" data-cm="35">35</button>
+      </div>
+    </div>
+
     <div class="foot-row">
       <button id="btnReset" type="button">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
@@ -398,6 +494,7 @@ const S = {
   bgColor:[0,0,0], colorChoice:'black', picking:false, showOrig:false, shirtPreview:true,
   src:null, srcName:'anh-mau', isSample:true,
   pw:0, ph:0, scale:1, panX:0, panY:0, fitMode:true,
+  printLock:'w', printCm:28, previewBounds:null,
   exporting:false
 };
 const stage = $('#stage'), world = $('#world');
@@ -597,12 +694,25 @@ function processInto(src, target, w, h){
   /* Thứ tự bắt buộc: screen -> cleanup intensity -> micro-dot. */
   if (P.cleanup>0) cleanupIntensityMask(B.bin,w,h,P.cleanup,B.integral);
   if (P.micro>0) removeMicroDots(B.bin,w,h,P.micro,B.seen,B.stack,B.comp);
-  /* Giao alpha gốc. */
-  for (let i=0;i<N;i++){
-    const o = i*4;
-    d[o+3] = finalAlpha(B.bin[i], d[o+3]);
+  /* Giao alpha gốc; đồng thời đo bounding box sát biên của kết quả
+     (alpha>0) để tính khổ in/autocrop mà không cần quét lại ảnh. */
+  let bx0=w, by0=h, bx1=-1, by1=-1;
+  for (let y=0;y<h;y++){
+    for (let x=0;x<w;x++){
+      const i = y*w+x, o = i*4;
+      const a = finalAlpha(B.bin[i], d[o+3]);
+      d[o+3] = a;
+      if (a>0){
+        if (x<bx0) bx0=x;
+        if (x>bx1) bx1=x;
+        if (y<by0) by0=y;
+        if (y>by1) by1=y;
+      }
+    }
   }
   ctx.putImageData(img,0,0);
+  return bx1<0 ? null
+    : { x0:bx0, y0:by0, x1:bx1, y1:by1, width:bx1-bx0+1, height:by1-by0+1 };
 }
 
 /* ---------- Preview realtime: coalesce theo frame + generation ---------- */
@@ -616,7 +726,8 @@ function runProcess(){
   rafId = 0;
   if (!S.src) return;
   const gen = generation, t0 = performance.now();
-  processInto(S.src, viewCv, S.pw, S.ph);
+  S.previewBounds = processInto(S.src, viewCv, S.pw, S.ph);
+  syncPrintDims();
   const ms = Math.max(1, Math.round(performance.now()-t0));
   setStatus(ms);
   if (dirty || gen !== generation){ dirty=false; requestProcess(); }
@@ -630,6 +741,7 @@ function setStatus(ms){
 /* ---------- Nạp ảnh ---------- */
 function setImage(canvas, name, isSample){
   S.src = canvas; S.srcName = name; S.isSample = !!isSample;
+  S.previewBounds = null; syncPrintDims();
   const s = Math.min(1, PREVIEW_MAX/Math.max(canvas.width, canvas.height));
   S.pw = Math.max(1, Math.round(canvas.width*s));
   S.ph = Math.max(1, Math.round(canvas.height*s));
@@ -962,12 +1074,116 @@ window.addEventListener('resize', ()=>{
   resizeTimer=setTimeout(()=>{ if (S.fitMode) fitView(); else { clampPan(); applyTransform(); } },80);
 });
 
-/* ---------- Xuất PNG đúng tài liệu ----------
-   Xử lý lại full source resolution bằng đúng pipeline + thông số
-   hiện tại (không xuất preview 1024, không kèm nền áo/caro),
-   auto-trim không resample, encode PNG lossless, rồi chèn/thay thế
-   đúng một chunk pHYs (300 DPI = 11811 px/m, unit=metres, CRC đúng)
-   mà không decode/resize/resample/recompress pixel. */
+/* ---------- Khổ in: khóa ngang / khóa cao ----------
+   Người dùng nhập cm cho cạnh bị khóa; cạnh còn lại tự tính theo
+   tỉ lệ bounding box SAU autocrop sát biên (previewBounds đo trên
+   kết quả preview, cập nhật mỗi lần đổi ảnh/thông số/màu nền).
+   Pixel ở 300 DPI: px = cm/2,54*300. Khi xuất, tỉ lệ được đo lại
+   trên kết quả full-res nên cạnh khóa đúng cm đã nhập, cạnh còn
+   lại theo tỉ lệ thật, không kéo méo hình. */
+const cmToPx = cm => Math.round(cm/2.54*DPI);
+const pxToCm = px => px*2.54/DPI;
+function formatCm(v){
+  let s = v.toFixed(2);
+  if (s.endsWith('0')) s = s.slice(0,-1);
+  return s.replace('.',',');
+}
+const formatCm1 = v => v.toFixed(1).replace('.',',');
+function parsePrintCm(str){
+  const v = parseFloat(String(str).trim().replace(',','.'));
+  return isFinite(v) ? v : NaN;
+}
+function printTargetFromBounds(bounds){
+  const ratio = bounds.height/bounds.width;
+  let wPx, hPx;
+  if (S.printLock==='w'){ wPx = cmToPx(S.printCm); hPx = Math.max(1, Math.round(wPx*ratio)); }
+  else{ hPx = cmToPx(S.printCm); wPx = Math.max(1, Math.round(hPx/ratio)); }
+  return { wPx:wPx, hPx:hPx, wCm:pxToCm(wPx), hCm:pxToCm(hPx), ratio:ratio };
+}
+let lastDimsHtml = '';
+function syncPrintDims(){
+  const el = $('#printDims');
+  if (!el) return;
+  let html;
+  if (!S.previewBounds){
+    html = S.src ? 'Đang tính biên…' : '—';
+  }else{
+    const t = printTargetFromBounds(S.previewBounds);
+    const wTxt = formatCm1(t.wCm), hTxt = formatCm1(t.hCm);
+    html = (S.printLock==='w' ? '<b>'+wTxt+'</b>×'+hTxt : wTxt+'×<b>'+hTxt+'</b>') + ' cm · ' +
+           (S.printLock==='w' ? '<b>'+t.wPx+'</b>×'+t.hPx : t.wPx+'×<b>'+t.hPx+'</b>') + ' px';
+  }
+  if (html !== lastDimsHtml){ el.innerHTML = html; lastDimsHtml = html; }
+}
+function syncPrintUI(){
+  [['lockW','w'],['lockH','h']].forEach(([id,key])=>{
+    const on = S.printLock===key;
+    $('#'+id).classList.toggle('on', on);
+    $('#'+id).setAttribute('aria-pressed', on);
+  });
+  document.querySelectorAll('.preset-row button').forEach(b=>{
+    b.classList.toggle('on', Math.abs(S.printCm-parseFloat(b.dataset.cm))<0.001);
+  });
+  const input = $('#printCm');
+  if (document.activeElement !== input) input.value = formatCm(S.printCm);
+  syncPrintDims();
+}
+function setPrintLock(lock){
+  if (S.printLock === lock) return;
+  /* Giữ nguyên khổ vật lý hiện tại: ô nhập chuyển sang cạnh mới khóa
+     với giá trị cm đang hiển thị của cạnh đó, người dùng sửa tiếp. */
+  if (S.previewBounds){
+    const t = printTargetFromBounds(S.previewBounds);
+    S.printCm = clamp(Math.round((lock==='w' ? t.wCm : t.hCm)*10)/10, 1, 100);
+  }
+  S.printLock = lock;
+  syncPrintUI();
+}
+$('#lockW').addEventListener('click', ()=> setPrintLock('w'));
+$('#lockH').addEventListener('click', ()=> setPrintLock('h'));
+document.querySelectorAll('.preset-row button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    S.printCm = parseFloat(b.dataset.cm);
+    syncPrintUI();
+  });
+});
+function stepPrintCm(delta){
+  S.printCm = clamp(Math.round((S.printCm+delta)*10)/10, 1, 100);
+  syncPrintUI();
+}
+$('#cmMinus').addEventListener('click', ()=> stepPrintCm(-0.5));
+$('#cmPlus').addEventListener('click', ()=> stepPrintCm(0.5));
+$('#printCm').addEventListener('input', e=>{
+  const v = parsePrintCm(e.target.value);
+  if (isFinite(v) && v>=1 && v<=100){ S.printCm = v; syncPrintUI(); }
+});
+$('#printCm').addEventListener('change', e=>{
+  const v = parsePrintCm(e.target.value);
+  if (!isFinite(v)){
+    toast('Nhập kích thước cm cho cạnh bị khóa, ví dụ 28 hoặc 27,5.', true);
+  }else{
+    S.printCm = clamp(v, 1, 100);
+  }
+  syncPrintUI();
+  e.target.value = formatCm(S.printCm);
+});
+$('#printCm').addEventListener('keydown', e=>{
+  if (e.key==='Enter') e.target.blur();
+});
+syncPrintUI();
+
+/* ---------- Xuất PNG đúng tài liệu + khổ in ----------
+   1) Xử lý full source resolution bằng đúng pipeline + thông số
+      hiện tại (không xuất preview 1024, không kèm nền áo/caro) và
+      đo bounding box sát biên -> autocrop, lấy tỉ lệ thật.
+   2) Cắt vùng hình đó từ ảnh gốc, resize về đúng pixel khổ in
+      (cạnh khóa = cm đã nhập ở 300 DPI, cạnh còn lại theo tỉ lệ,
+      không kéo méo), rồi chạy lại pipeline ở đúng khổ in để hạt
+      trame sinh ở độ phân giải in thật (LPI đúng vật lý, hạt sắc).
+   3) Nếu hạt trame làm mép trong suốt vài pixel, siết biên lại để
+      file cuối cùng vẫn sát biên và đúng khổ đã khóa.
+   4) Encode PNG lossless, chèn/thay thế đúng một chunk pHYs
+      (300 DPI = 11811 px/m, unit=metres, CRC đúng). */
 /*PNGPURE-BEGIN*/
 const CRC_TABLE = (()=>{ const t=new Int32Array(256);
   for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c; }
@@ -1000,24 +1216,32 @@ function pngWithDpi(buf,dpi){
   return new Blob([out],{type:'image/png'});
 }
 /*PNGPURE-END*/
-function trimCanvas(cv){
-  const w=cv.width,h=cv.height;
-  const d=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
-  const b=findTrimBounds(d,w,h);
-  if (!b) return null;
+function cropCanvas(cv,b){
   const out=document.createElement('canvas');
   out.width=b.width; out.height=b.height;
   /* Copy đúng bounding rectangle, không resample. */
   out.getContext('2d').drawImage(cv,b.x0,b.y0,b.width,b.height,0,0,b.width,b.height);
   return out;
 }
-function exportFileName(){
+/* Cắt vùng hình sau autocrop từ ảnh GỐC và resize về khổ in đích.
+   rect dùng tọa độ ảnh gốc (có thể lẻ khi siết biên lần hai). */
+function makeResizedCrop(rect,targetW,targetH){
+  const c=document.createElement('canvas');
+  c.width=targetW; c.height=targetH;
+  const x=c.getContext('2d');
+  x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+  x.drawImage(S.src,rect.x,rect.y,rect.w,rect.h,0,0,targetW,targetH);
+  return c;
+}
+function exportFileName(target){
   const P=S.params[S.mode];
   const shapeName={round:'tron',ellipse:'ovan',line:'dong',square:'vuong'};
   const angleTxt=String(S.mode==='bg'?22.5:P.angle).replace('.','-');
-  const suffix=S.mode==='bg'
+  const sizeTxt='-'+formatCm1(target.wCm).replace(',','-')+'x'+
+                formatCm1(target.hCm).replace(',','-')+'cm-300dpi';
+  const suffix=(S.mode==='bg'
     ? '-xoa-nen-300lpi-'+angleTxt+'do-tron'
-    : '-trame-'+Math.round(P.lpi)+'lpi-'+angleTxt+'do-'+shapeName[P.shape];
+    : '-trame-'+Math.round(P.lpi)+'lpi-'+angleTxt+'do-'+shapeName[P.shape]) + sizeTxt;
   const base=S.srcName.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-') || 'anh';
   return base+suffix+'.png';
 }
@@ -1027,16 +1251,68 @@ $('#btnExport').addEventListener('click', async ()=>{
   const btn = $('#btnExport'), old = btn.innerHTML;
   btn.disabled = true; btn.textContent = 'Đang xuất…';
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  const nextFrame = ()=> new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   try{
+    const lockCm = parsePrintCm($('#printCm').value);
+    if (!isFinite(lockCm) || lockCm<1 || lockCm>100){
+      toast('Nhập kích thước cm cho cạnh bị khóa (1–100 cm) rồi xuất lại.', true);
+      $('#printCm').focus();
+      return;
+    }
+    S.printCm = lockCm; syncPrintUI();
+    /* Bước 1: full-res để autocrop sát biên + lấy tỉ lệ thật. */
+    btn.textContent = 'Đang autocrop…'; await nextFrame();
     const full = document.createElement('canvas');
     full.width = S.src.width; full.height = S.src.height;
-    processInto(S.src, full, full.width, full.height);   /* full-res, không dùng preview */
-    const trimmed = trimCanvas(full);
-    if (!trimmed){ toast('Kết quả đang trống — giảm Độ nhạy hoặc đổi màu nền rồi thử lại.', true); return; }
-    const blob = await new Promise(res=>trimmed.toBlob(res,'image/png'));
+    const bounds = processInto(S.src, full, full.width, full.height);
+    if (!bounds){ toast('Kết quả đang trống — giảm Độ nhạy hoặc đổi màu nền rồi thử lại.', true); return; }
+    const target = printTargetFromBounds(bounds);
+    if (target.wPx>12000 || target.hPx>12000 || target.wPx*target.hPx>80000000){
+      toast('Khổ in '+formatCm1(target.wCm)+'×'+formatCm1(target.hCm)+' cm quá lớn cho máy này — giảm cm cạnh bị khóa rồi thử lại.', true, 5200);
+      return;
+    }
+    /* Bước 2: resize vùng đã autocrop về đúng khổ in rồi tạo trame
+       ở độ phân giải in thật. Nếu biên còn hở đáng kể (mép mờ bị
+       loại thêm ở khổ mới) thì siết vùng cắt và làm lại một lượt. */
+    btn.textContent = 'Đang tạo khổ in…'; await nextFrame();
+    let rect = { x:bounds.x0, y:bounds.y0, w:bounds.width, h:bounds.height };
+    let out = null, b2 = null;
+    for (let attempt=0; attempt<2; attempt++){
+      const cropSrc = makeResizedCrop(rect, target.wPx, target.hPx);
+      out = document.createElement('canvas');
+      out.width = target.wPx; out.height = target.hPx;
+      b2 = processInto(cropSrc, out, target.wPx, target.hPx);
+      if (!b2) break;
+      const insetX = b2.x0 + (target.wPx-1-b2.x1);
+      const insetY = b2.y0 + (target.hPx-1-b2.y1);
+      if (attempt===1 || (insetX<=target.wPx*0.008 && insetY<=target.hPx*0.008)) break;
+      rect = {
+        x: rect.x + b2.x0/target.wPx*rect.w,
+        y: rect.y + b2.y0/target.hPx*rect.h,
+        w: b2.width/target.wPx*rect.w,
+        h: b2.height/target.hPx*rect.h
+      };
+      btn.textContent = 'Đang siết biên…'; await nextFrame();
+    }
+    if (!b2){ toast('Kết quả đang trống — giảm Độ nhạy hoặc đổi màu nền rồi thử lại.', true); return; }
+    /* Bước 3: bảo đảm sát biên + đúng khổ khóa. Phần hở còn lại chỉ
+       vài pixel do hạt trame ở mép; kéo về đúng khổ bằng nearest
+       để hạt giữ nhị phân sắc nét (lệch tỉ lệ dưới 1%). */
+    let finalCanvas = out;
+    if (b2.x0>0 || b2.y0>0 || b2.x1<target.wPx-1 || b2.y1<target.hPx-1){
+      const cropped = cropCanvas(out, b2);
+      finalCanvas = document.createElement('canvas');
+      finalCanvas.width = target.wPx; finalCanvas.height = target.hPx;
+      const fx = finalCanvas.getContext('2d');
+      const stretch = Math.max(target.wPx/b2.width, target.hPx/b2.height);
+      fx.imageSmoothingEnabled = stretch>1.03;
+      fx.imageSmoothingQuality = 'high';
+      fx.drawImage(cropped, 0, 0, target.wPx, target.hPx);
+    }
+    const blob = await new Promise(res=>finalCanvas.toBlob(res,'image/png'));
     if (!blob) throw new Error('encode');
     const png = pngWithDpi(await blob.arrayBuffer(), DPI);
-    const name = exportFileName();
+    const name = exportFileName(target);
     const file = new File([png], name, { type:'image/png' });
     let done = false;
     if (window.matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files:[file]})){
@@ -1051,7 +1327,8 @@ $('#btnExport').addEventListener('click', async ()=>{
       }catch(e){ window.open(url,'_blank'); }
       setTimeout(()=>URL.revokeObjectURL(url), 8000);
     }
-    toast('Đã xuất '+name+' · '+trimmed.width+'×'+trimmed.height+' px · 300 DPI', false, 5200);
+    toast('Đã xuất '+name+' · '+formatCm1(target.wCm)+'×'+formatCm1(target.hCm)+' cm · '+
+          target.wPx+'×'+target.hPx+' px · 300 DPI · autocrop sát biên', false, 5600);
   }catch(e){ toast('Xuất PNG không thành công, thử lại nhé.', true); }
   finally{ S.exporting=false; btn.disabled=false; btn.innerHTML=old; }
 });

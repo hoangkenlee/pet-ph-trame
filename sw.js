@@ -1,6 +1,6 @@
 // PET PH Trame — service worker: cache app shell để mở offline sau lần đầu.
 // Tăng VERSION mỗi lần cập nhật index.html để điện thoại lấy bản mới.
-const VERSION = 'pet-ph-trame-v1';
+const VERSION = 'pet-ph-trame-v2';
 const SHELL = [
   './',
   './index.html',
